@@ -1,7 +1,10 @@
+import { useState } from 'react';
+
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { StatusBadge } from '../components/StatusBadge';
 import { TopNav } from '../components/TopNav';
+import { useTheme } from '../context/ThemeContext';
 import { mockUser } from '../data/mockUser';
 
 import styles from './ProfilePage.module.css';
@@ -9,9 +12,18 @@ import styles from './ProfilePage.module.css';
 export type ProfilePageProps = {
   ownCaseCount?: number;
   onBack: () => void;
+  onResetTestData?: () => void;
 };
 
-export function ProfilePage({ ownCaseCount, onBack }: ProfilePageProps) {
+export function ProfilePage({ ownCaseCount, onBack, onResetTestData }: ProfilePageProps) {
+  const [confirmReset, setConfirmReset] = useState(false);
+  const { theme, setTheme } = useTheme();
+
+  function handleReset() {
+    onResetTestData?.();
+    setConfirmReset(false);
+  }
+
   return (
     <div className={styles.shell}>
       <TopNav module="Profil" onProfileClick={undefined} profileActive />
@@ -100,6 +112,29 @@ export function ProfilePage({ ownCaseCount, onBack }: ProfilePageProps) {
 
           <Card flat title="Preferanser" description="Mock av enkle innstillinger.">
             <div className={styles.prefs}>
+              <div className={styles.themeBlock}>
+                <span className="label">Utseende</span>
+                <div className={styles.themeSwitch} role="group" aria-label="Velg utseende">
+                  <button
+                    type="button"
+                    className={`${styles.themeOption} ${theme === 'light' ? styles.themeOptionActive : ''}`}
+                    aria-pressed={theme === 'light'}
+                    onClick={() => setTheme('light')}
+                  >
+                    Lyst
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.themeOption} ${theme === 'dark' ? styles.themeOptionActive : ''}`}
+                    aria-pressed={theme === 'dark'}
+                    onClick={() => setTheme('dark')}
+                  >
+                    Mørkt
+                  </button>
+                </div>
+                <p className={styles.themeHint}>Valget lagres i nettleseren og gjelder hele demoen.</p>
+              </div>
+
               <label className={styles.prefRow}>
                 <input type="checkbox" defaultChecked />
                 <span>Vis Assist-panelet som standard</span>
@@ -114,6 +149,36 @@ export function ProfilePage({ ownCaseCount, onBack }: ProfilePageProps) {
               </label>
             </div>
           </Card>
+
+          {onResetTestData ? (
+            <Card flat title="Demo og testdata" description="Nyttig når du har testet registrering og endringer i demoen.">
+              <p className={styles.note}>
+                Tilbakestiller saker, sjekklister, dokumentvalg og nylig registrerte test-saker til
+                utgangspunktet. Endringer du har gjort i demoen fjernes.
+              </p>
+              {confirmReset ? (
+                <div className={styles.resetConfirm}>
+                  <p className={styles.resetWarn}>
+                    Er du sikker? Alle demo-endringer i denne nettleserøkten slettes.
+                  </p>
+                  <div className={styles.resetActions}>
+                    <Button variant="secondary" type="button" onClick={() => setConfirmReset(false)}>
+                      Avbryt
+                    </Button>
+                    <Button variant="primary" type="button" onClick={handleReset}>
+                      Ja, tilbakestill
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className={styles.resetActions}>
+                  <Button variant="secondary" type="button" onClick={() => setConfirmReset(true)}>
+                    Tilbakestill testdata
+                  </Button>
+                </div>
+              )}
+            </Card>
+          ) : null}
 
           <div className={styles.actions}>
             <Button variant="primary" onClick={onBack}>

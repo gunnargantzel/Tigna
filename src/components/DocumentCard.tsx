@@ -1,5 +1,6 @@
 import { StatusBadge } from './StatusBadge';
 import type { StatusVariant } from './StatusBadge';
+import { PdfThumbnail } from './PdfThumbnail';
 
 import styles from './DocumentCard.module.css';
 
@@ -9,7 +10,7 @@ export type DocumentCardProps = {
   statusLabel: string;
   uploadedAt?: string;
   note?: string;
-  previewSrc?: string;
+  pdfSrc?: string;
   fileName?: string;
   pages?: number;
   selected?: boolean;
@@ -22,7 +23,7 @@ export function DocumentCard({
   statusLabel,
   uploadedAt,
   note,
-  previewSrc,
+  pdfSrc,
   fileName,
   pages,
   selected,
@@ -49,11 +50,11 @@ export function DocumentCard({
       aria-pressed={interactive ? selected : undefined}
     >
       <div className={styles.preview}>
-        {previewSrc ? (
-          <img src={previewSrc} alt="" className={styles.previewImg} loading="lazy" />
+        {pdfSrc ? (
+          <PdfThumbnail pdfSrc={pdfSrc} alt={title} className={styles.previewImg} />
         ) : (
           <div className={styles.previewEmpty}>
-            <span>Ingen forhåndsvisning</span>
+            <span>Ikke lastet opp</span>
           </div>
         )}
         {pages ? <span className={styles.pageBadge}>{pages} s.</span> : null}

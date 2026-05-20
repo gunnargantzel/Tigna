@@ -1,4 +1,5 @@
 import { Button } from './Button';
+import { PdfThumbnail } from './PdfThumbnail';
 import type { RecentUpload } from '../data/mockCase';
 
 import styles from './FileUpload.module.css';
@@ -44,8 +45,8 @@ export function FileUpload({
             {recentUploads.map((file) => (
               <li key={file.id} className={styles.recentItem}>
                 <div className={styles.thumb}>
-                  {file.previewSrc ? (
-                    <img src={file.previewSrc} alt="" className={styles.thumbImg} loading="lazy" />
+                  {file.pdfSrc ? (
+                    <PdfThumbnail pdfSrc={file.pdfSrc} className={styles.thumbImg} />
                   ) : (
                     <span className={styles.thumbFallback}>PDF</span>
                   )}

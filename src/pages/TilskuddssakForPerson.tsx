@@ -298,7 +298,7 @@ export function TilskuddssakForPerson({ onOpenProfile, onOwnCaseCountChange }: T
                               statusLabel={d.statusLabel}
                               uploadedAt={d.uploadedAt}
                               note={d.note}
-                              previewSrc={d.previewSrc}
+                              pdfSrc={d.pdfSrc}
                               fileName={d.fileName}
                               pages={d.pages}
                               selected={d.id === selectedDocId}

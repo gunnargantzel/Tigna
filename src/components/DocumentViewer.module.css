@@ -64,7 +64,7 @@
   object-fit: contain;
   border-radius: var(--radius-sm);
   box-shadow: 0 4px 24px rgba(27, 42, 58, 0.12);
-  background-color: #fff;
+  background-color: var(--pdf-page-bg, #fff);
 }
 
 .noPreview {

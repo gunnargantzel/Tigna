@@ -1,5 +1,6 @@
 :root {
   /* Canvas & surfaces */
+  --pdf-page-bg: #ffffff;
   --bg-canvas: #f7f4ee;
   --bg-surface: #ffffff;
   --bg-muted: #efebe3;
@@ -120,4 +121,52 @@
   --state-disabled-opacity: 0.45;
 
   --transition-fast: 120ms ease;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #121820;
+  --bg-surface: #1a222d;
+  --bg-muted: #222b38;
+  --bg-elevated: #1e2733;
+
+  --primary-50: #1e3331;
+  --primary-100: #2a4542;
+  --primary-600: #4a918c;
+  --primary-700: #5ea8a3;
+
+  --text-strong: #eef2f6;
+  --text-default: #c5ced8;
+  --text-muted: #8b98a8;
+  --text-inverse: #121820;
+
+  --border-subtle: #2d3847;
+  --border-default: #3a4656;
+  --divider: rgba(238, 242, 246, 0.08);
+
+  --focus-ring: 0 0 0 3px rgba(94, 168, 163, 0.4);
+
+  --status-ok-bg: #1e2f26;
+  --status-ok-fg: #7fb892;
+  --status-warn-bg: #2f2818;
+  --status-warn-fg: #d4ad5a;
+  --status-error-bg: #301f1d;
+  --status-error-fg: #d4847e;
+  --status-missing-bg: #2a261c;
+  --status-missing-fg: #b8a67a;
+  --status-info-bg: #1c2633;
+  --status-info-fg: #8aaaca;
+
+  --ai-accent: #7eb5b0;
+  --ai-accent-soft: rgba(126, 181, 176, 0.16);
+  --ai-panel-border: rgba(126, 181, 176, 0.28);
+
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  --state-hover-overlay: rgba(238, 242, 246, 0.05);
+  --state-active-overlay: rgba(238, 242, 246, 0.08);
+
+  --pdf-page-bg: #ffffff;
 }

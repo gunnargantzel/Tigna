@@ -19,7 +19,7 @@ export type DocumentPreview = {
   statusLabel: string;
   uploadedAt?: string;
   note?: string;
-  previewSrc?: string;
+  pdfSrc?: string;
   fileName?: string;
   pages?: number;
 };
@@ -29,7 +29,7 @@ export type RecentUpload = {
   name: string;
   size: string;
   uploadedAt: string;
-  previewSrc?: string;
+  pdfSrc?: string;
 };
 
 export type Measure = {
@@ -148,7 +148,7 @@ const samiraHassan: CaseRecord = {
       statusLabel: 'Godkjent',
       uploadedAt: '2025-05-22',
       note: 'Beløp og leverandør stemmer med tilbud.',
-      previewSrc: '/documents/flyttehjelp-faktura.svg',
+      pdfSrc: '/documents/flyttehjelp-faktura.pdf',
       fileName: 'flyttehjelp_faktura_2025-05-22.pdf',
       pages: 2,
     },
@@ -158,8 +158,6 @@ const samiraHassan: CaseRecord = {
       variant: 'missing',
       statusLabel: 'Mangler',
       note: 'Påkrevd ved innflytting med depositum.',
-      previewSrc: '/documents/depositum-kvittering.svg',
-      fileName: 'depositum_kvittering.pdf',
     },
     {
       id: 'doc-3',
@@ -168,7 +166,7 @@ const samiraHassan: CaseRecord = {
       statusLabel: 'Risiko',
       uploadedAt: '2025-05-26',
       note: 'Kontrakten utløper før tilskuddsperioden er dokumentert.',
-      previewSrc: '/documents/husleiekontrakt.svg',
+      pdfSrc: '/documents/husleiekontrakt.pdf',
       fileName: 'husleiekontrakt_v3.pdf',
       pages: 4,
     },
@@ -178,7 +176,7 @@ const samiraHassan: CaseRecord = {
       variant: 'ok',
       statusLabel: 'Godkjent',
       uploadedAt: '2025-05-01',
-      previewSrc: '/documents/introprogram-bekreftelse.svg',
+      pdfSrc: '/documents/introprogram-bekreftelse.pdf',
       fileName: 'intro_bekreftelse_NAV.pdf',
       pages: 1,
     },
@@ -189,7 +187,7 @@ const samiraHassan: CaseRecord = {
       statusLabel: 'Ufullstendig',
       uploadedAt: '2025-05-20',
       note: 'Mangler kontaktinformasjon til leverandør på vedlegg.',
-      previewSrc: '/documents/timeliste-tolk.svg',
+      pdfSrc: '/documents/timeliste-tolk.pdf',
       fileName: 'timeliste_spraktolk_apr-mai.pdf',
       pages: 1,
     },
@@ -200,7 +198,7 @@ const samiraHassan: CaseRecord = {
       statusLabel: 'Godkjent',
       uploadedAt: '2025-03-04',
       note: 'Godkjent av rådmann · koblet til søknad.',
-      previewSrc: '/documents/bosettingsplan.svg',
+      pdfSrc: '/documents/bosettingsplan.pdf',
       fileName: 'bosettingsplan_2025_q2.pdf',
       pages: 3,
     },
@@ -211,14 +209,14 @@ const samiraHassan: CaseRecord = {
       name: 'husleiekontrakt_v3.pdf',
       size: '842 KB',
       uploadedAt: '2025-05-26 15:02',
-      previewSrc: '/documents/husleiekontrakt.svg',
+      pdfSrc: '/documents/husleiekontrakt.pdf',
     },
     {
       id: 'up-2',
       name: 'timeliste_spraktolk_apr-mai.pdf',
       size: '128 KB',
       uploadedAt: '2025-05-20 11:18',
-      previewSrc: '/documents/timeliste-tolk.svg',
+      pdfSrc: '/documents/timeliste-tolk.pdf',
     },
   ],
   measures: [
@@ -403,7 +401,7 @@ const omarAlRashid: CaseRecord = {
       variant: 'ok',
       statusLabel: 'Godkjent',
       uploadedAt: '2025-02-10',
-      previewSrc: '/documents/husleiekontrakt.svg',
+      pdfSrc: '/documents/husleiekontrakt.pdf',
       fileName: 'husleiekontrakt_omar.pdf',
       pages: 4,
     },
@@ -413,7 +411,7 @@ const omarAlRashid: CaseRecord = {
       variant: 'ok',
       statusLabel: 'Godkjent',
       uploadedAt: '2025-01-20',
-      previewSrc: '/documents/introprogram-bekreftelse.svg',
+      pdfSrc: '/documents/introprogram-bekreftelse.pdf',
       fileName: 'intro_bekreftelse.pdf',
       pages: 1,
     },
@@ -423,7 +421,7 @@ const omarAlRashid: CaseRecord = {
       variant: 'ok',
       statusLabel: 'Godkjent',
       uploadedAt: '2025-01-18',
-      previewSrc: '/documents/bosettingsplan.svg',
+      pdfSrc: '/documents/bosettingsplan.pdf',
       fileName: 'bosettingsplan_q1.pdf',
       pages: 3,
     },
@@ -433,7 +431,7 @@ const omarAlRashid: CaseRecord = {
       variant: 'ok',
       statusLabel: 'Godkjent',
       uploadedAt: '2025-04-28',
-      previewSrc: '/documents/timeliste-tolk.svg',
+      pdfSrc: '/documents/timeliste-tolk.pdf',
       fileName: 'timeliste_jan-apr.pdf',
       pages: 1,
     },
@@ -444,7 +442,7 @@ const omarAlRashid: CaseRecord = {
       name: 'timeliste_jan-apr.pdf',
       size: '96 KB',
       uploadedAt: '2025-04-28 09:44',
-      previewSrc: '/documents/timeliste-tolk.svg',
+      pdfSrc: '/documents/timeliste-tolk.pdf',
     },
   ],
   measures: [
@@ -592,7 +590,7 @@ const fatimaNoori: CaseRecord = {
       variant: 'ok',
       statusLabel: 'Godkjent',
       uploadedAt: '2025-05-12',
-      previewSrc: '/documents/bosettingsplan.svg',
+      pdfSrc: '/documents/bosettingsplan.pdf',
       fileName: 'bosettingsplan_fatima.pdf',
       pages: 3,
     },
@@ -601,7 +599,6 @@ const fatimaNoori: CaseRecord = {
       title: 'Husleiekontrakt (signert)',
       variant: 'missing',
       statusLabel: 'Mangler',
-      previewSrc: '/documents/depositum-kvittering.svg',
       fileName: 'husleiekontrakt.pdf',
     },
     {
@@ -609,7 +606,6 @@ const fatimaNoori: CaseRecord = {
       title: 'Introprogram – bekreftelse på oppstart',
       variant: 'missing',
       statusLabel: 'Mangler',
-      previewSrc: '/documents/depositum-kvittering.svg',
       fileName: 'intro_bekreftelse.pdf',
     },
   ],
@@ -854,7 +850,6 @@ export function createNewCase(
         variant: 'missing',
         statusLabel: 'Mangler',
         note: 'Knyttes til sak ved godkjenning.',
-        previewSrc: '/documents/depositum-kvittering.svg',
         fileName: 'bosettingsplan.pdf',
       },
     ],

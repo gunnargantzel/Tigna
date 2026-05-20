@@ -1,4 +1,5 @@
 import type { DocumentPreview } from '../data/mockCase';
+import { PdfViewer } from './PdfViewer';
 
 import styles from './DocumentViewer.module.css';
 
@@ -16,11 +17,13 @@ export function DocumentViewer({ document }: DocumentViewerProps) {
     );
   }
 
+  const fileName = document.fileName ?? `${document.title}.pdf`;
+
   return (
     <div className={styles.wrap}>
       <div className={styles.toolbar}>
         <div>
-          <div className={styles.fileName}>{document.fileName ?? document.title}</div>
+          <div className={styles.fileName}>{fileName}</div>
           {document.pages ? (
             <div className={styles.meta}>
               {document.pages} {document.pages === 1 ? 'side' : 'sider'}
@@ -28,23 +31,15 @@ export function DocumentViewer({ document }: DocumentViewerProps) {
             </div>
           ) : null}
         </div>
-        <div className={styles.actions}>
-          <button type="button" className={styles.toolBtn}>
-            Zoom
-          </button>
-          <button type="button" className={styles.toolBtn}>
-            Last ned
-          </button>
-        </div>
       </div>
 
-      <div className={styles.canvas}>
-        {document.previewSrc ? (
-          <img src={document.previewSrc} alt={document.title} className={styles.page} />
-        ) : (
-          <div className={styles.noPreview}>Forhåndsvisning ikke tilgjengelig</div>
-        )}
-      </div>
+      {document.pdfSrc ? (
+        <PdfViewer pdfSrc={document.pdfSrc} fileName={fileName} pageCount={document.pages} />
+      ) : (
+        <div className={styles.canvas}>
+          <div className={styles.noPreview}>Dokumentet er ikke lastet opp ennå</div>
+        </div>
+      )}
 
       {document.note ? <p className={styles.note}>{document.note}</p> : null}
     </div>

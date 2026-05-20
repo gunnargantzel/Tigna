@@ -12,9 +12,14 @@ import './styles/tokens.css';
 import './styles/global.css';
 
 import { App } from './App';
+import { ThemeProvider, initTheme } from './context/ThemeContext';
+
+initTheme();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
   </StrictMode>,
 );
