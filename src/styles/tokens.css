@@ -1,0 +1,123 @@
+:root {
+  /* Canvas & surfaces */
+  --bg-canvas: #f7f4ee;
+  --bg-surface: #ffffff;
+  --bg-muted: #efebe3;
+  --bg-elevated: #faf8f4;
+
+  /* Primary – dempet teal */
+  --primary-50: #e6efee;
+  --primary-100: #c9dbd9;
+  --primary-600: #2f6f6b;
+  --primary-700: #245855;
+
+  /* Text */
+  --text-strong: #1b2a3a;
+  --text-default: #2c3e50;
+  --text-muted: #6a7886;
+  --text-inverse: #f7f4ee;
+
+  /* Borders & dividers */
+  --border-subtle: #e4ded2;
+  --border-default: #d6cfc0;
+  --divider: rgba(27, 42, 58, 0.08);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px rgba(47, 111, 107, 0.35);
+
+  /* Status – lav metning */
+  --status-ok-bg: #e7f0e9;
+  --status-ok-fg: #3f7a5a;
+  --status-warn-bg: #f6ecd7;
+  --status-warn-fg: #9a6b1f;
+  --status-error-bg: #f1ddda;
+  --status-error-fg: #a14a45;
+  --status-missing-bg: #ece6da;
+  --status-missing-fg: #6a5a3c;
+  --status-info-bg: #e2eaf1;
+  --status-info-fg: #3d5a78;
+
+  /* AI accent – sage teal, brukes sparsomt */
+  --ai-accent: #6e9b96;
+  --ai-accent-soft: rgba(110, 155, 150, 0.14);
+  --ai-panel-border: rgba(110, 155, 150, 0.35);
+
+  /* Typography scale */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  --fs-h1: 1.75rem;
+  --lh-h1: 2.125rem;
+  --fw-h1: 600;
+  --ls-h1: -0.02em;
+
+  --fs-h2: 1.25rem;
+  --lh-h2: 1.5rem;
+  --fw-h2: 600;
+  --ls-h2: -0.015em;
+
+  --fs-h3: 1rem;
+  --lh-h3: 1.375rem;
+  --fw-h3: 600;
+  --ls-h3: -0.01em;
+
+  --fs-body: 0.9375rem;
+  --lh-body: 1.55rem;
+  --fw-body: 400;
+
+  --fs-small: 0.8125rem;
+  --lh-small: 1.35rem;
+
+  --fs-label: 0.6875rem;
+  --lh-label: 1rem;
+  --fw-label: 600;
+  --ls-label: 0.06em;
+
+  --fs-table: 0.875rem;
+  --lh-table: 1.35rem;
+
+  --fs-button: 0.875rem;
+  --lh-button: 1.25rem;
+  --fw-button: 500;
+
+  /* Spacing (4pt grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-18: 72px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Shadows – nesten usynlige */
+  --shadow-sm: 0 1px 0 rgba(27, 42, 58, 0.04);
+  --shadow-md: 0 1px 3px rgba(27, 42, 58, 0.06), 0 1px 2px rgba(27, 42, 58, 0.04);
+  --shadow-focus: var(--focus-ring);
+
+  /* Z-index scale */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --ai-panel-width: min(360px, 30vw);
+  --top-nav-height: 52px;
+
+  /* Interaction states */
+  --state-hover-overlay: rgba(27, 42, 58, 0.04);
+  --state-active-overlay: rgba(27, 42, 58, 0.07);
+  --state-disabled-opacity: 0.45;
+
+  --transition-fast: 120ms ease;
+}

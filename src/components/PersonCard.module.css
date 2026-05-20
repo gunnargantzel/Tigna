@@ -1,0 +1,29 @@
+.card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  background-color: var(--bg-elevated);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.value {
+  font-size: var(--fs-body);
+  color: var(--text-strong);
+}
+
+.monoValue {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-strong);
+}

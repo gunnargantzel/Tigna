@@ -1,0 +1,33 @@
+.wrap {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--divider);
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.event {
+  font-size: var(--fs-small);
+  color: var(--text-default);
+}
+
+.actor {
+  font-weight: 600;
+  color: var(--text-strong);
+}

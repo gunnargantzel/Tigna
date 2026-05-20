@@ -1,0 +1,144 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.groupHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-h3);
+  color: var(--text-strong);
+}
+
+.groupDesc {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.headerRow {
+  background-color: var(--bg-muted);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: default;
+  pointer-events: none;
+}
+
+.headerRow:hover {
+  background-color: var(--bg-muted);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.4fr) minmax(120px, 1fr) minmax(120px, 1fr) minmax(100px, 0.8fr) minmax(90px, 0.7fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  text-align: left;
+  width: 100%;
+  transition: background-color 0.12s ease;
+}
+
+.row:first-child {
+  border-top: none;
+}
+
+.row:not(.headerRow):hover {
+  background-color: var(--bg-elevated);
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.personName {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.caseId {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.handler,
+.amount {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--fs-small);
+  color: var(--text-default);
+}
+
+.status,
+.access {
+  display: flex;
+  align-items: center;
+}
+
+.openAction {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--primary-600);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .headerRow {
+    display: none;
+  }
+
+  .row:not(.headerRow) {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto auto;
+  }
+
+  .person {
+    grid-column: 1 / -1;
+  }
+
+  .handler,
+  .status,
+  .amount,
+  .access {
+    grid-column: 1;
+  }
+
+  .openAction {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    align-self: center;
+  }
+}

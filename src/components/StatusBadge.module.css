@@ -1,0 +1,36 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ok {
+  background-color: var(--status-ok-bg);
+  color: var(--status-ok-fg);
+}
+
+.warn {
+  background-color: var(--status-warn-bg);
+  color: var(--status-warn-fg);
+}
+
+.error {
+  background-color: var(--status-error-bg);
+  color: var(--status-error-fg);
+}
+
+.missing {
+  background-color: var(--status-missing-bg);
+  color: var(--status-missing-fg);
+}
+
+.info {
+  background-color: var(--status-info-bg);
+  color: var(--status-info-fg);
+}

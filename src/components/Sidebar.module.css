@@ -1,0 +1,65 @@
+.nav {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  border-right: 1px solid var(--divider);
+  background-color: var(--bg-surface);
+  padding: var(--space-4) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: calc(100vh - var(--top-nav-height));
+  overflow-y: auto;
+}
+
+.groupLabel {
+  padding: var(--space-3) var(--space-2) var(--space-1);
+}
+
+.sectionList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--divider);
+  margin: var(--space-2) var(--space-2);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: left;
+  width: 100%;
+}
+
+.item:hover {
+  background-color: var(--bg-muted);
+  color: var(--text-default);
+}
+
+.active {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background-color: var(--border-default);
+}
+
+.active .dot {
+  background-color: var(--primary-600);
+}
